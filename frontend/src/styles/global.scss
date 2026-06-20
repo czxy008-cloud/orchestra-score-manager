@@ -1,0 +1,276 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  outline: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+:root {
+  --color-primary: #409eff;
+  --color-primary-light: #ecf5ff;
+  --color-primary-dark: #337ecc;
+  --color-success: #67c23a;
+  --color-warning: #e6a23c;
+  --color-danger: #f56c6c;
+  --color-info: #909399;
+
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --text-placeholder: #a8abb2;
+  --text-disabled: #c0c4cc;
+
+  --bg-body: #f5f7fa;
+  --bg-page: #ffffff;
+  --bg-sidebar: #304156;
+  --bg-header: #ffffff;
+  --bg-hover: #f5f7fa;
+  --bg-active: #ecf5ff;
+
+  --border-base: #dcdfe6;
+  --border-light: #e4e7ed;
+  --border-lighter: #ebeef5;
+  --border-extra-light: #f2f6fc;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 1px 4px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+  --header-height: 60px;
+  --sidebar-width: 220px;
+  --sidebar-collapse-width: 64px;
+  --breadcrumb-height: 40px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  --radius-sm: 2px;
+  --radius-base: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+
+  --transition-base: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  --transition-fast: all 0.15s cubic-bezier(0.645, 0.045, 0.355, 1);
+  --transition-slow: all 0.45s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+@media screen and (max-width: 1920px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+}
+
+@media screen and (max-width: 1600px) {
+  :root {
+    --sidebar-width: 200px;
+  }
+}
+
+@media screen and (max-width: 1440px) {
+  :root {
+    --sidebar-width: 180px;
+    --header-height: 56px;
+  }
+
+  html,
+  body {
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  :root {
+    --sidebar-width: 160px;
+    --spacing-lg: 20px;
+    --spacing-xl: 24px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  :root {
+    --sidebar-width: 64px;
+    --header-height: 52px;
+  }
+
+  html,
+  body {
+    font-size: 13px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --header-height: 48px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+  }
+
+  html,
+  body {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  :root {
+    --header-height: 44px;
+    --spacing-sm: 6px;
+    --spacing-md: 10px;
+  }
+
+  html,
+  body {
+    font-size: 12px;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+@media screen and (max-width: 1440px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.select-none {
+  user-select: none;
+}
